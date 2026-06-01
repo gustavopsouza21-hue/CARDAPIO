@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>🗳️ O Que Vende Mais? — Vote Agora!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff9f0;
+      --card: #ffffff;
+      --primary: #ff5722;
+      --primary-dark: #e64a19;
+      --accent: #ffc107;
+      --accent2: #4caf50;
+      --text: #1a1a2e;
+      --muted: #7c7c9a;
+      --border: #ffe0c8;
+      --yes-bg: #e8f5e9;
+      --yes-active: #4caf50;
+      --no-bg: #fce4ec;
+      --no-active: #e91e63;
+      --shadow: 0 4px 24px rgba(255,87,34,0.10);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(255,193,7,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(255,87,34,0.10) 0%, transparent 50%);
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 28px 20px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      bottom: -20px; left: 0; right: 0;
+      height: 40px;
+      background: var(--bg);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    header .emoji-row {
+      font-size: 2.2rem;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+      animation: bounce 2s infinite alternate;
+    }
+    @keyframes bounce { to { transform: translateY(-6px); } }
+    header h1 {
+      font-family: 'Boogaloo', cursive;
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+    }
+    header p {
+      font-size: 0.95rem;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 20px;
+      padding: 3px 12px;
+      margin-top: 10px;
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title span { font-size: 1.4rem; }
+
+    /* ─── PRODUCT CARD ─── */
+    .product-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 16px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: slideUp 0.4s ease both;
+    }
+    .product-card:active { transform: scale(0.98); }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .product-card:nth-child(1) { animation-delay: 0.05s; }
+    .product-card:nth-child(2) { animation-delay: 0.10s; }
+    .product-card:nth-child(3) { animation-delay: 0.15s; }
+    .product-card:nth-child(4) { animation-delay: 0.20s; }
+
+    .product-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .product-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.9rem;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+    .product-info { flex: 1; }
+    .product-name {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.22rem;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .product-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    /* ─── VOTE BUTTONS ─── */
+    .vote-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .vote-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .vote-btn {
+      border: 2.5px solid transparent;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vote-btn.yes {
+      background: var(--yes-bg);
+      border-color: #c8e6c9;
+      color: #2e7d32;
+    }
+    .vote-btn.yes.active,
+    .vote-btn.yes:hover {
+      background: var(--yes-active);
+      border-color: var(--yes-active);
+      color: #fff;
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(76,175,80,0.35);
+    }
+    .vote-btn.no {
+      background: var(--no-bg);
+      border-color: #f8bbd9;
+      color: #880e4f;
+    }
+    .vote-btn.no.active,
+    .vote-btn.no:hover {
+      background: var(--no-active);
+      border-color: var(--no-active);
+      color: #fff;
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(233,30,99,0.35);
+    }
+
+    /* ─── SUGESTÃO ─── */
+    .suggestion-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--border);
+      animation: slideUp 0.4s 0.25s ease both;
+    }
+    .suggestion-card label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .suggestion-card label .emoji { font-size: 1.2rem; }
+    textarea {
+      width: 100%;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      resize: none;
+      min-height: 90px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--primary); }
+    textarea::placeholder { color: #bbb; }
+
+    /* ─── SUBMIT BUTTON ─── */
+    .submit-wrap {
+      padding: 0 0 10px;
+      animation: slideUp 0.4s 0.3s ease both;
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 17px 20px;
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(255,87,34,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .submit-btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,87,34,0.4); }
+    .submit-btn:active { transform: translateY(0) scale(0.98); }
+    .submit-btn .btn-emoji { font-size: 1.4rem; }
+
+    /* ─── WHATSAPP BUTTONS ─── */
+    .wa-section {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+      animation: slideUp 0.4s ease both;
+    }
+    .wa-section.visible { display: flex; }
+    .wa-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-align: center;
+    }
+    .wa-btn {
+      width: 100%;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+      text-decoration: none;
+    }
+    .wa-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+    .wa-btn svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+    /* ─── SUCCESS ─── */
+    .success-box {
+      display: none;
+      background: #e8f5e9;
+      border: 2px solid #a5d6a7;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      margin-top: 10px;
+      animation: slideUp 0.4s ease both;
+    }
+    .success-box.visible { display: block; }
+    .success-box .big-emoji { font-size: 2.8rem; display: block; margin-bottom: 8px; }
+    .success-box p { font-weight: 700; font-size: 1rem; color: #2e7d32; line-height: 1.5; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 24px 16px 0;
+      font-size: 0.78rem;
+      color: #ccc;
+      font-weight: 600;
+    }
+
+    /* ─── VALIDATION SHAKE ─── */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="emoji-row">🌭🥤🍫🍓</div>
+    <h1>O que você quer<br>que a gente venda?</h1>
+    <p>Sua opinião define nosso cardápio!</p>
+    <div class="badge">⚡ Votação rápida • 1 min</div>
+  </header>
+
+  <main>
+    <p class="section-title"><span>🗳️</span> Vote em cada produto</p>
+
+    <!-- PRODUTO 1 -->
+    <div class="product-card" id="card-0">
+      <div class="product-header">
+        <div class="product-icon">🌭</div>
+        <div class="product-info">
+          <div class="product-name">Cachorro-quente</div>
+          <div class="product-sub">Clássico e irresistível</div>
+        </div>
+      </div>
+      <div class="vote-label">Quer que venda?</div>
+      <div class="vote-buttons">
+        <button class="vote-btn yes" onclick="vote(0,'sim',this)">✅ Sim, quero!</button>
+        <button class="vote-btn no"  onclick="vote(0,'nao',this)">❌ Não</button>
+      </div>
+    </div>
+
+    <!-- PRODUTO 2 -->
+    <div class="product-card" id="card-1">
+      <div class="product-header">
+        <div class="product-icon">🥤</div>
+        <div class="product-info">
+          <div class="product-name">Suco</div>
+          <div class="product-sub">Natural e refrescante</div>
+        </div>
+      </div>
+      <div class="vote-label">Quer que venda?</div>
+      <div class="vote-buttons">
+        <button class="vote-btn yes" onclick="vote(1,'sim',this)">✅ Sim, quero!</button>
+        <button class="vote-btn no"  onclick="vote(1,'nao',this)">❌ Não</button>
+      </div>
+    </div>
+
+    <!-- PRODUTO 3 -->
+    <div class="product-card" id="card-2">
+      <div class="product-header">
+        <div class="product-icon">🍫</div>
+        <div class="product-info">
+          <div class="product-name">Palha Italiana</div>
+          <div class="product-sub">Doce artesanal</div>
+        </div>
+      </div>
+      <div class="vote-label">Quer que venda?</div>
+      <div class="vote-buttons">
+        <button class="vote-btn yes" onclick="vote(2,'sim',this)">✅ Sim, quero!</button>
+        <button class="vote-btn no"  onclick="vote(2,'nao',this)">❌ Não</button>
+      </div>
+    </div>
+
+    <!-- PRODUTO 4 -->
+    <div class="product-card" id="card-3">
+      <div class="product-header">
+        <div class="product-icon">🍓</div>
+        <div class="product-info">
+          <div class="product-name">Açaí de Garrafa</div>
+          <div class="product-sub">Gelado e energizante</div>
+        </div>
+      </div>
+      <div class="vote-label">Quer que venda?</div>
+      <div class="vote-buttons">
+        <button class="vote-btn yes" onclick="vote(3,'sim',this)">✅ Sim, quero!</button>
+        <button class="vote-btn no"  onclick="vote(3,'nao',this)">❌ Não</button>
+      </div>
+    </div>
+
+    <!-- SUGESTÃO -->
+    <div class="suggestion-card">
+      <label for="sugestao">
+        <span class="emoji">💡</span> O que mais você gostaria que a gente vendesse?<br>
+        <small style="font-weight:600;color:var(--muted)">Deixe sua sugestão aqui!</small>
+      </label>
+      <textarea id="sugestao" placeholder="Ex: Açaí no copo, Tapioca, Milho, Sorvete..."></textarea>
+    </div>
+
+    <!-- BOTÃO ENVIAR -->
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="enviarVotacao()">
+        <span class="btn-emoji">🚀</span> Enviar Votação
+      </button>
+    </div>
+
+    <!-- SEÇÃO WHATSAPP -->
+    <div class="wa-section" id="wa-section">
+      <p class="wa-title">✅ Votação registrada!<br>Agora envie pelo WhatsApp:</p>
+      <a class="wa-btn" id="wa-btn-1" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar para Destinatário 1
+      </a>
+      <a class="wa-btn" id="wa-btn-2" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar para Destinatário 2
+      </a>
+    </div>
+
+    <!-- SUCESSO -->
+    <div class="success-box" id="success-box">
+      <span class="big-emoji">🎉</span>
+      <p>Obrigado pela sua participação!<br>Sua opinião faz a diferença pra gente. 💚</p>
+    </div>
+
+  </main>
+
+  <footer>Feito com ❤️ para você</footer>
+
+  <script>
+    const produtos = ['Cachorro-quente', 'Suco', 'Palha Italiana', 'Açaí de Garrafa'];
+    const votos = [null, null, null, null]; // null | 'sim' | 'nao'
+
+    function vote(index, resposta, btn) {
+      votos[index] = resposta;
+      const card = document.getElementById('card-' + index);
+      const btns = card.querySelectorAll('.vote-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function gerarMensagem() {
+      const sugestao = document.getElementById('sugestao').value.trim();
+      const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      let sim = [], nao = [];
+      votos.forEach((v, i) => {
+        if (v === 'sim') sim.push(produtos[i]);
+        else if (v === 'nao') nao.push(produtos[i]);
+      });
+
+      let msg = '🗳️ *NOVA VOTAÇÃO DE CARDÁPIO*\n';
+      msg += '📅 ' + hoje + '\n';
+      msg += '─────────────────────\n\n';
+
+      msg += '✅ *QUER que venda:*\n';
+      msg += sim.length > 0 ? sim.map(p => '   • ' + p).join('\n') : '   (nenhum selecionado)';
+      msg += '\n\n';
+
+      msg += '❌ *NÃO quer que venda:*\n';
+      msg += nao.length > 0 ? nao.map(p => '   • ' + p).join('\n') : '   (nenhum selecionado)';
+      msg += '\n\n';
+
+      if (sugestao) {
+        msg += '💡 *Sugestão do cliente:*\n   "' + sugestao + '"\n\n';
+      }
+
+      msg += '─────────────────────\n';
+      msg += '_Enviado via Cardápio Digital_ 📲';
+      return msg;
+    }
+
+    function enviarVotacao() {
+      const naoVotado = votos.indexOf(null);
+      if (naoVotado !== -1) {
+        const card = document.getElementById('card-' + naoVotado);
+        card.classList.add('shake');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => card.classList.remove('shake'), 500);
+
+        const label = card.querySelector('.vote-label');
+        const orig = label.textContent;
+        label.style.color = '#e91e63';
+        label.textContent = '⚠️ Por favor, vote neste produto!';
+        setTimeout(() => {
+          label.style.color = '';
+          label.textContent = orig;
+        }, 2500);
+        return;
+      }
+
+      const mensagem = gerarMensagem();
+      const encoded = encodeURIComponent(mensagem);
+      const num1 = '5527996717300';
+      const num2 = '5527981495349';
+
+      document.getElementById('wa-btn-1').href = 'https://wa.me/' + num1 + '?text=' + encoded;
+      document.getElementById('wa-btn-2').href = 'https://wa.me/' + num2 + '?text=' + encoded;
+
+      document.getElementById('wa-section').classList.add('visible');
+      document.getElementById('success-box').classList.add('visible');
+
+      // Esconde o botão de enviar
+      document.querySelector('.submit-wrap').style.display = 'none';
+
+      // Desabilita todos os botões de voto
+      document.querySelectorAll('.vote-btn').forEach(b => b.disabled = true);
+
+      // Scroll para a seção de WA
+      setTimeout(() => {
+        document.getElementById('wa-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 200);
+    }
+  </script>
+</body>
+</html>
